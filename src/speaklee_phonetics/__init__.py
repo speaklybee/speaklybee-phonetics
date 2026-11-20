@@ -1,0 +1,83 @@
+"""💡 Canonical Dutch IPA vocabulary, phonotactics, `espeak-ng` G2P, and allophone reconciliation."""
+
+from __future__ import annotations
+
+from speaklee_phonetics.allophones import (
+    CGN_SAMPA_TO_IPA,
+    align_phoneme_sequences,
+    are_dutch_allophones_equivalent,
+    is_dutch_allophone_slot_equivalent,
+    map_cgn_phones_to_ipa,
+    reconcile_allophones_to_target,
+    reconcile_corpus_transcripts,
+    reconcile_optional_schwa_n,
+)
+from speaklee_phonetics.g2p import (
+    CANONICAL_G2P_OVERRIDES,
+    PHONEME_MAP,
+    build_g2p_cache,
+    get_phonemes,
+    normalize_espeak_ipa,
+)
+from speaklee_phonetics.phonotactics import (
+    CODA_CLUSTER_INVENTORY,
+    FINAL_C_APPENDS,
+    GOOGLE_TTS_IPA_MAP,
+    HIGH_CONFUSION_CLUSTER_WEIGHTS,
+    ONSET_CLUSTER_INVENTORY,
+    ONSET_TRICLUSTER_INVENTORY,
+    PHONEME_TO_GRAPHEME,
+    PHONETIC_CONFUSIONS,
+    UNASP_VOICING_STOP_MAP,
+    get_phoneme_category,
+)
+from speaklee_phonetics.vocab import (
+    CONSONANTS,
+    GLIDES,
+    LIQUIDS,
+    NASALS,
+    OBSTRUENTS,
+    SCHWA,
+    SIBILANTS,
+    SONORANTS,
+    SPEAKLEE_VOCAB,
+    SPEAKLEE_VOCAB_SET,
+    VOWELS,
+)
+
+__all__ = [
+    "CANONICAL_G2P_OVERRIDES",
+    "CGN_SAMPA_TO_IPA",
+    "CODA_CLUSTER_INVENTORY",
+    "CONSONANTS",
+    "FINAL_C_APPENDS",
+    "GLIDES",
+    "GOOGLE_TTS_IPA_MAP",
+    "HIGH_CONFUSION_CLUSTER_WEIGHTS",
+    "LIQUIDS",
+    "NASALS",
+    "OBSTRUENTS",
+    "ONSET_CLUSTER_INVENTORY",
+    "ONSET_TRICLUSTER_INVENTORY",
+    "PHONEME_MAP",
+    "PHONEME_TO_GRAPHEME",
+    "PHONETIC_CONFUSIONS",
+    "SCHWA",
+    "SIBILANTS",
+    "SONORANTS",
+    "SPEAKLEE_VOCAB",
+    "SPEAKLEE_VOCAB_SET",
+    "UNASP_VOICING_STOP_MAP",
+    "VOWELS",
+    "align_phoneme_sequences",
+    "are_dutch_allophones_equivalent",
+    "build_g2p_cache",
+    "get_phoneme_category",
+    "get_phonemes",
+    "is_dutch_allophone_slot_equivalent",
+    "map_cgn_phones_to_ipa",
+    "normalize_espeak_ipa",
+    "reconcile_allophones_to_target",
+    "reconcile_corpus_transcripts",
+    "reconcile_optional_schwa_n",
+]
