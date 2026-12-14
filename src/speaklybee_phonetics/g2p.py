@@ -8,7 +8,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from collections.abc import Set as AbstractSet
 from concurrent.futures import ThreadPoolExecutor
 
-from speaklee_phonetics.vocab import SPEAKLEE_VOCAB_SET
+from speaklybee_phonetics.vocab import CANONICAL_VOCAB_SET
 
 # 💡 Canonical `espeak-ng` Dutch IPA normalization map.
 PHONEME_MAP: dict[str, list[str] | str | None] = {
@@ -87,7 +87,7 @@ def normalize_espeak_ipa(
     ipa_line: str,
     phoneme_map: Mapping[str, list[str] | str | None] | None = PHONEME_MAP,
     *,
-    strict_vocab: AbstractSet[str] | None = SPEAKLEE_VOCAB_SET,
+    strict_vocab: AbstractSet[str] | None = CANONICAL_VOCAB_SET,
 ) -> list[str] | None:
     """💡 Normalize a single `espeak-ng --ipa --sep=_` line into canonical Dutch IPA tokens.
 
@@ -177,7 +177,7 @@ def get_phonemes(
     word: str,
     phoneme_map: Mapping[str, list[str] | str | None] | None = PHONEME_MAP,
     *,
-    strict_vocab: AbstractSet[str] | None = SPEAKLEE_VOCAB_SET,
+    strict_vocab: AbstractSet[str] | None = CANONICAL_VOCAB_SET,
     extra_overrides: Mapping[str, Sequence[str]] | None = None,
 ) -> list[str] | None:
     """💡 Resolve canonical Dutch IPA phonemes for a single word using `espeak-ng`.
@@ -259,7 +259,7 @@ def build_g2p_cache(
     words: Iterable[str],
     phoneme_map: Mapping[str, list[str] | str | None] | None = PHONEME_MAP,
     *,
-    strict_vocab: AbstractSet[str] | None = SPEAKLEE_VOCAB_SET,
+    strict_vocab: AbstractSet[str] | None = CANONICAL_VOCAB_SET,
     extra_overrides: Mapping[str, Sequence[str]] | None = None,
     chunk_size: int = 256,
     max_workers: int = 8,

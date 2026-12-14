@@ -1,10 +1,10 @@
-"""💡 Canonical 45-phoneme Speaklee Dutch IPA inventory and natural phonological classes."""
+"""💡 Canonical 45-phoneme SpeaklyBee Dutch IPA inventory and natural phonological classes."""
 
 from __future__ import annotations
 
 SCHWA: str = "ə"
 
-# 💡 Exact 22 Dutch vowels in the canonical Speaklee IPA inventory.
+# 💡 Exact 22 Dutch vowels in the canonical SpeaklyBee IPA inventory.
 VOWELS: frozenset[str] = frozenset(
     {
         "ɑ",
@@ -32,7 +32,7 @@ VOWELS: frozenset[str] = frozenset(
     }
 )
 
-# 💡 Exact 23 Dutch consonants in the canonical Speaklee IPA inventory
+# 💡 Exact 23 Dutch consonants in the canonical SpeaklyBee IPA inventory
 # (uses IPA U+0261 "ɡ" exclusively; ASCII "g" U+0067 is excluded).
 CONSONANTS: frozenset[str] = frozenset(
     {
@@ -62,9 +62,9 @@ CONSONANTS: frozenset[str] = frozenset(
     }
 )
 
-# 💡 Exact 45 sorted canonical Speaklee Dutch IPA tokens.
-SPEAKLEE_VOCAB: tuple[str, ...] = tuple(sorted(VOWELS | CONSONANTS))
-SPEAKLEE_VOCAB_SET: frozenset[str] = frozenset(SPEAKLEE_VOCAB)
+# 💡 Exact 45 sorted canonical SpeaklyBee Dutch IPA tokens.
+CANONICAL_VOCAB: tuple[str, ...] = tuple(sorted(VOWELS | CONSONANTS))
+CANONICAL_VOCAB_SET: frozenset[str] = frozenset(CANONICAL_VOCAB)
 
 # 💡 Closed-class natural phonological consonant categories of Dutch.
 LIQUIDS: frozenset[str] = frozenset({"l", "r"})

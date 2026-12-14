@@ -6,14 +6,14 @@ import itertools
 import subprocess
 from unittest.mock import patch
 
-from speaklee_phonetics.g2p import (
+from speaklybee_phonetics.g2p import (
     CANONICAL_G2P_OVERRIDES,
     PHONEME_MAP,
     build_g2p_cache,
     get_phonemes,
     normalize_espeak_ipa,
 )
-from speaklee_phonetics.vocab import SPEAKLEE_VOCAB_SET
+from speaklybee_phonetics.vocab import CANONICAL_VOCAB_SET
 
 
 def test_canonical_and_extra_overrides() -> None:
@@ -62,19 +62,19 @@ def test_normalize_espeak_ipa_rules() -> None:
         "n",
     ]
 
-    # OOV token returns None under strict_vocab=SPEAKLEE_VOCAB_SET
-    assert normalize_espeak_ipa("θ_ɪ_ŋ", strict_vocab=SPEAKLEE_VOCAB_SET) is None
+    # OOV token returns None under strict_vocab=CANONICAL_VOCAB_SET
+    assert normalize_espeak_ipa("θ_ɪ_ŋ", strict_vocab=CANONICAL_VOCAB_SET) is None
     assert normalize_espeak_ipa("θ_ɪ_ŋ", strict_vocab=None) == ["θ", "ɪ", "ŋ"]
     assert normalize_espeak_ipa("") is None
     assert PHONEME_MAP["eː d"] == ["eː", "d"]
 
 
 def test_espeak_rr_and_apostrophe_plurals() -> None:
-    """🧪 Verify <rr> words collapse to single 'r' and -'s plurals stay in SPEAKLEE_VOCAB_SET."""
+    """🧪 Verify <rr> words collapse to single 'r' and -'s plurals stay in CANONICAL_VOCAB_SET."""
     for word in ("dwarrelen", "herrie", "scharrelen"):
         phones = get_phonemes(word)
         assert phones is not None
-        assert set(phones) <= SPEAKLEE_VOCAB_SET
+        assert set(phones) <= CANONICAL_VOCAB_SET
         for left, right in itertools.pairwise(phones):
             assert not (left == "r" and right == "r")
 
@@ -82,7 +82,7 @@ def test_espeak_rr_and_apostrophe_plurals() -> None:
         phones = get_phonemes(word)
         assert phones is not None
         assert phones[-1] == "s"
-        assert set(phones) <= SPEAKLEE_VOCAB_SET
+        assert set(phones) <= CANONICAL_VOCAB_SET
 
 
 def test_build_g2p_cache_parallel_and_mismatch_fallback() -> None:
@@ -103,7 +103,7 @@ def test_build_g2p_cache_parallel_and_mismatch_fallback() -> None:
     assert set(cache.keys()) == set(words)
     for word, phones in cache.items():
         assert phones is not None
-        assert set(phones) <= SPEAKLEE_VOCAB_SET
+        assert set(phones) <= CANONICAL_VOCAB_SET
         assert phones == get_phonemes(word)
 
     # Simulate a chunk line-count mismatch so _run_espeak_chunk falls back to per-word get_phonemes.
@@ -122,7 +122,7 @@ def test_build_g2p_cache_parallel_and_mismatch_fallback() -> None:
             )
         return real_run(*args, **kwargs)
 
-    with patch("speaklee_phonetics.g2p.subprocess.run", side_effect=_mock_run):
+    with patch("speaklybee_phonetics.g2p.subprocess.run", side_effect=_mock_run):
         fallback_cache = build_g2p_cache(["huis", "boom"], chunk_size=2, max_workers=1)
 
     assert call_count == 3  # 1 failed batch + 2 per-word fallback calls

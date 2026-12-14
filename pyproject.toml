@@ -3,9 +3,9 @@ requires = ["hatchling>=1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "speaklee-phonetics"
-version = "0.1.0"
-description = "Canonical 45-phoneme Dutch IPA vocabulary, espeak-ng G2P, CGN mapping, phonotactics, and allophone reconciliation for Speaklee."
+name = "speaklybee-phonetics"
+version = "1.0.0"
+description = "Canonical 45-phoneme Dutch IPA vocabulary, espeak-ng G2P, CGN mapping, phonotactics, and allophone reconciliation for SpeaklyBee."
 readme = "README.md"
 requires-python = ">=3.14"
 authors = [
@@ -21,7 +21,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/speaklee_phonetics"]
+packages = ["src/speaklybee_phonetics"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
