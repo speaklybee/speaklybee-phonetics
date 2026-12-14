@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
-from speaklee_phonetics.allophones import (
+from speaklybee_phonetics.allophones import (
     CGN_SAMPA_TO_IPA,
     align_phoneme_sequences,
     are_dutch_allophones_equivalent,
@@ -14,7 +14,7 @@ from speaklee_phonetics.allophones import (
     reconcile_corpus_transcripts,
     reconcile_optional_schwa_n,
 )
-from speaklee_phonetics.vocab import SPEAKLEE_VOCAB_SET
+from speaklybee_phonetics.vocab import CANONICAL_VOCAB_SET
 
 
 def test_reconcile_optional_schwa_n_str_and_int() -> None:
@@ -39,7 +39,7 @@ def test_reconcile_optional_schwa_n_str_and_int() -> None:
 
 def test_cgn_sampa_mapping() -> None:
     """🧪 Verify CGN SAMPA -> IPA mapping for SEG intervals and FON string fallback."""
-    assert set(CGN_SAMPA_TO_IPA.values()) <= SPEAKLEE_VOCAB_SET
+    assert set(CGN_SAMPA_TO_IPA.values()) <= CANONICAL_VOCAB_SET
 
     phones, reason = map_cgn_phones_to_ipa(["_", "v", "r", "A+", "_"], "")
     assert reason is None
@@ -106,7 +106,7 @@ def test_reconcile_corpus_transcripts_fast_path_and_projection() -> None:
     """🧪 Verify O(1) canonical fast path, vocab guard, lexical preservation, and vetted projection."""
     # O(1) canonical fast path must NOT call align_phoneme_sequences
     with patch(
-        "speaklee_phonetics.allophones.align_phoneme_sequences",
+        "speaklybee_phonetics.allophones.align_phoneme_sequences",
         side_effect=AssertionError("align_phoneme_sequences should not be called"),
     ):
         # vrouw: lexical target preserved over spoken allophone variant

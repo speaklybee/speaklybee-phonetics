@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from speaklee_phonetics.allophones import (
+from speaklybee_phonetics.allophones import (
     CGN_SAMPA_TO_IPA,
     align_phoneme_sequences,
     are_dutch_allophones_equivalent,
@@ -12,14 +12,14 @@ from speaklee_phonetics.allophones import (
     reconcile_corpus_transcripts,
     reconcile_optional_schwa_n,
 )
-from speaklee_phonetics.g2p import (
+from speaklybee_phonetics.g2p import (
     CANONICAL_G2P_OVERRIDES,
     PHONEME_MAP,
     build_g2p_cache,
     get_phonemes,
     normalize_espeak_ipa,
 )
-from speaklee_phonetics.phonotactics import (
+from speaklybee_phonetics.phonotactics import (
     CODA_CLUSTER_INVENTORY,
     FINAL_C_APPENDS,
     GOOGLE_TTS_IPA_MAP,
@@ -31,7 +31,9 @@ from speaklee_phonetics.phonotactics import (
     UNASP_VOICING_STOP_MAP,
     get_phoneme_category,
 )
-from speaklee_phonetics.vocab import (
+from speaklybee_phonetics.vocab import (
+    CANONICAL_VOCAB,
+    CANONICAL_VOCAB_SET,
     CONSONANTS,
     GLIDES,
     LIQUIDS,
@@ -40,13 +42,13 @@ from speaklee_phonetics.vocab import (
     SCHWA,
     SIBILANTS,
     SONORANTS,
-    SPEAKLEE_VOCAB,
-    SPEAKLEE_VOCAB_SET,
     VOWELS,
 )
 
 __all__ = [
     "CANONICAL_G2P_OVERRIDES",
+    "CANONICAL_VOCAB",
+    "CANONICAL_VOCAB_SET",
     "CGN_SAMPA_TO_IPA",
     "CODA_CLUSTER_INVENTORY",
     "CONSONANTS",
@@ -65,8 +67,6 @@ __all__ = [
     "SCHWA",
     "SIBILANTS",
     "SONORANTS",
-    "SPEAKLEE_VOCAB",
-    "SPEAKLEE_VOCAB_SET",
     "UNASP_VOICING_STOP_MAP",
     "VOWELS",
     "align_phoneme_sequences",

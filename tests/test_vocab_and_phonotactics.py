@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import sys
 
-import speaklee_phonetics as sp
-from speaklee_phonetics import (
+import speaklybee_phonetics as sp
+from speaklybee_phonetics import (
+    CANONICAL_VOCAB,
+    CANONICAL_VOCAB_SET,
     CODA_CLUSTER_INVENTORY,
     CONSONANTS,
     FINAL_C_APPENDS,
@@ -22,8 +24,6 @@ from speaklee_phonetics import (
     SCHWA,
     SIBILANTS,
     SONORANTS,
-    SPEAKLEE_VOCAB,
-    SPEAKLEE_VOCAB_SET,
     UNASP_VOICING_STOP_MAP,
     VOWELS,
     get_phoneme_category,
@@ -36,11 +36,11 @@ def test_canonical_vocab_counts_and_ipa_g() -> None:
     assert len(CONSONANTS) == 23
     assert "ɡ" in CONSONANTS
     assert "g" not in CONSONANTS
-    assert "g" not in SPEAKLEE_VOCAB_SET
+    assert "g" not in CANONICAL_VOCAB_SET
     assert VOWELS.isdisjoint(CONSONANTS)
-    assert len(SPEAKLEE_VOCAB) == 45
-    assert len(SPEAKLEE_VOCAB_SET) == 45
-    assert SPEAKLEE_VOCAB == tuple(sorted(VOWELS | CONSONANTS))
+    assert len(CANONICAL_VOCAB) == 45
+    assert len(CANONICAL_VOCAB_SET) == 45
+    assert CANONICAL_VOCAB == tuple(sorted(VOWELS | CONSONANTS))
     assert SCHWA == "ə"
     assert SCHWA in VOWELS
 
@@ -65,17 +65,17 @@ def test_natural_classes_and_get_phoneme_category() -> None:
 
 
 def test_phonetic_confusions_closed_under_vocab() -> None:
-    """🧪 Verify PHONETIC_CONFUSIONS keys match SPEAKLEE_VOCAB_SET and values stay in-vocab."""
-    assert set(PHONETIC_CONFUSIONS.keys()) == SPEAKLEE_VOCAB_SET
+    """🧪 Verify PHONETIC_CONFUSIONS keys match CANONICAL_VOCAB_SET and values stay in-vocab."""
+    assert set(PHONETIC_CONFUSIONS.keys()) == CANONICAL_VOCAB_SET
     for phoneme, confusions in PHONETIC_CONFUSIONS.items():
         assert len(confusions) > 0
-        assert set(confusions) <= SPEAKLEE_VOCAB_SET
+        assert set(confusions) <= CANONICAL_VOCAB_SET
         assert phoneme not in confusions
 
 
 def test_grapheme_and_google_tts_maps() -> None:
     """🧪 Verify PHONEME_TO_GRAPHEME and GOOGLE_TTS_IPA_MAP keys stay in vocab plus 'tʲ'."""
-    allowed_keys = SPEAKLEE_VOCAB_SET | {"tʲ"}
+    allowed_keys = CANONICAL_VOCAB_SET | {"tʲ"}
     assert set(PHONEME_TO_GRAPHEME.keys()) == allowed_keys
     assert PHONEME_TO_GRAPHEME["tʲ"] == "tj"
     assert len(GOOGLE_TTS_IPA_MAP) == 9
@@ -100,7 +100,7 @@ def test_cluster_inventories_and_stop_maps() -> None:
 
 
 def test_zero_third_party_runtime_imports() -> None:
-    """🧪 Verify importing speaklee_phonetics does not pull numpy, torch, or pandas."""
-    assert hasattr(sp, "SPEAKLEE_VOCAB")
+    """🧪 Verify importing speaklybee_phonetics does not pull numpy, torch, or pandas."""
+    assert hasattr(sp, "CANONICAL_VOCAB")
     for forbidden in ("numpy", "torch", "pandas"):
         assert forbidden not in sys.modules
