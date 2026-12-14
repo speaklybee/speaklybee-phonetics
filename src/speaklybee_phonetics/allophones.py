@@ -5,15 +5,15 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import cast
 
-from speaklee_phonetics.vocab import (
+from speaklybee_phonetics.vocab import (
+    CANONICAL_VOCAB_SET,
     CONSONANTS,
     NASALS,
     SCHWA,
-    SPEAKLEE_VOCAB_SET,
     VOWELS,
 )
 
-# 💡 CGN/JASMIN SAMPA phone inventory -> Speaklee 45-phoneme IPA.
+# 💡 CGN/JASMIN SAMPA phone inventory -> SpeaklyBee 45-phoneme IPA.
 CGN_SAMPA_TO_IPA: dict[str, str] = {
     "p": "p",
     "b": "b",
@@ -156,7 +156,7 @@ def map_cgn_phones_to_ipa(
     seg_labels: Sequence[str] | None,
     raw_fon: str,
 ) -> tuple[tuple[str, ...] | None, str | None]:
-    """💡 Map `<SPK>_SEG` phone intervals (or fallback `<SPK>_FON`) to canonical Speaklee IPA.
+    """💡 Map `<SPK>_SEG` phone intervals (or fallback `<SPK>_FON`) to canonical SpeaklyBee IPA.
 
     Rejects words with an internal silent/non-speech interval strictly between speech
     phones (`internal_pause_stutter`) and any unmapped or nasalized foreign phone
@@ -195,7 +195,7 @@ def align_phoneme_sequences[T: (str, int)](
 
     Aligns `true_seq` (spoken/actual) to `target_seq` (transcript) with bit-identical
     scoring (`match=+2.0`, `mismatch=-1.0`, `gap=-1.5`) and tie-breaking to
-    `speaklee-lab/src/utils.py:align_sequences`.
+    `speaklybee-lab/src/utils.py:align_sequences`.
 
     Returns `(labels, alignment)` where `labels` has length `len(target_seq)`
     (`1.0` for `MATCH`, `0.0` otherwise) and `alignment` is a list of
@@ -576,7 +576,7 @@ def reconcile_corpus_transcripts(
     if int(is_canonical) == 1:
         chosen = (actual_phonemes if ort_tag in {"u", "n"} else target_phonemes).strip()
         tokens = chosen.split()
-        if not tokens or not all(t in SPEAKLEE_VOCAB_SET for t in tokens):
+        if not tokens or not all(t in CANONICAL_VOCAB_SET for t in tokens):
             return ("", "", 1)
         canonical_str = " ".join(tokens)
         return (canonical_str, canonical_str, 1)
@@ -586,8 +586,8 @@ def reconcile_corpus_transcripts(
     if (
         not t_list
         or not a_list
-        or not all(t in SPEAKLEE_VOCAB_SET for t in t_list)
-        or not all(a in SPEAKLEE_VOCAB_SET for a in a_list)
+        or not all(t in CANONICAL_VOCAB_SET for t in t_list)
+        or not all(a in CANONICAL_VOCAB_SET for a in a_list)
     ):
         return ("", "", 0)
 

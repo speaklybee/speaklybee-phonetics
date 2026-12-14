@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from speaklee_phonetics.vocab import (
+from speaklybee_phonetics.vocab import (
     GLIDES,
     LIQUIDS,
     NASALS,
@@ -146,7 +146,7 @@ CODA_CLUSTER_INVENTORY: frozenset[tuple[str, str]] = frozenset(
 # 💡 Word-final consonants appended after a final vowel ("k u" -> "k u n").
 FINAL_C_APPENDS: tuple[str, ...] = ("n", "t", "d", "s", "k", "l", "r")
 
-# 💡 Dutch phonetic confusion sets for all 45 canonical Speaklee phonemes.
+# 💡 Dutch phonetic confusion sets for all 45 canonical SpeaklyBee phonemes.
 PHONETIC_CONFUSIONS: dict[str, list[str]] = {
     # --- VOWELS (Acoustic Confusions) ---
     # 💡 Pilot-observed same-class additions (wp16): ə>eː/aː, ɑ>ɛ, ɛ>aː.
@@ -255,7 +255,7 @@ PHONEME_TO_GRAPHEME: dict[str, str] = {
     "ʒ": "zj",
 }
 
-# 💡 Speaklee (espeak-ng) IPA tokens rejected by Google Cloud Dutch TTS
+# 💡 SpeaklyBee (espeak-ng) IPA tokens rejected by Google Cloud Dutch TTS
 # (nl-NL / nl-BE), mapped to Google's accepted Dutch IPA equivalents so
 # <phoneme alphabet='ipa' ...> never silently falls back to orthography.
 GOOGLE_TTS_IPA_MAP: dict[str, str] = {
